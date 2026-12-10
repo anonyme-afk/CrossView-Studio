@@ -1,0 +1,81 @@
+@import "tailwindcss";
+
+/* CrossView Studio palette, aligned on the Antigravity dark design system:
+   obsidian canvas, raised panels, sapphire accent. */
+@theme {
+  --color-ink-950: #070709;
+  --color-ink-900: #121216;
+  --color-ink-850: #17171c;
+  --color-ink-800: #1e1e24;
+  --color-ink-700: #2b2b33;
+  --color-ink-600: #383841;
+  --color-ink-500: #45454d;
+  --color-ink-400: #7d7d87;
+  --color-ink-300: #a8a8b0;
+  --color-ink-200: #c4c4cc;
+  --color-ink-100: #f2f2f4;
+  --color-accent-500: #3279f9;
+  --color-accent-400: #5b94ff;
+  --color-accent-600: #2f71e3;
+  --color-android: #3ddc84;
+  --color-ios: #d6dae0;
+  --color-danger: #f2686b;
+  --color-warn: #e8b14c;
+  --color-ok: #57cc99;
+  --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
+}
+
+html,
+body,
+#root {
+  height: 100%;
+  margin: 0;
+  background: var(--color-ink-950);
+  color: var(--color-ink-100);
+  font-family: var(--font-sans);
+  overflow: hidden;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+::-webkit-scrollbar {
+  width: 9px;
+  height: 9px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #2e2e35;
+  border-radius: 6px;
+  border: 2px solid transparent;
+  background-clip: content-box;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: #45454d;
+  background-clip: content-box;
+}
+
+.no-select {
+  user-select: none;
+}
+
+.drag-region {
+  -webkit-app-region: drag;
+}
+.no-drag {
+  -webkit-app-region: no-drag;
+}
+
+/* Panels float on the canvas like the Antigravity "islands" layout. */
+.panel {
+  border-radius: 10px;
+  border: 1px solid var(--color-ink-700);
+  background: var(--color-ink-900);
+  box-shadow: 0 0 0 1px rgba(255, 255, 255, 0.02) inset;
+  overflow: hidden;
+  box-shadow: 0 1px 0 rgba(255, 255, 255, 0.025) inset, 0 8px 24px -18px rgba(0, 0, 0, 0.9);
+}

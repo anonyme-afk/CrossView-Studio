@@ -1,0 +1,118 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>CrossShop · web preview</title>
+    <style>
+      :root { --seed: #22b8cf; }
+      * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+      body {
+        margin: 0;
+        font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+        background: #f7f8fa;
+        color: #111827;
+        height: 100vh;
+        display: flex;
+        flex-direction: column;
+        overflow: hidden;
+      }
+      header {
+        padding: 46px 18px 8px;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+      }
+      header h1 { font-size: 26px; margin: 0; letter-spacing: -0.5px; }
+      .icons { display: flex; gap: 14px; font-size: 18px; }
+      .chips { display: flex; gap: 8px; padding: 8px 16px 12px; overflow-x: auto; }
+      .chip {
+        padding: 7px 14px;
+        border-radius: 999px;
+        background: #e9edf2;
+        font-size: 13px;
+        white-space: nowrap;
+        font-weight: 500;
+      }
+      .chip.active { background: var(--seed); color: #fff; }
+      .grid {
+        flex: 1;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 12px;
+        padding: 4px 16px 96px;
+        overflow-y: auto;
+      }
+      .card {
+        background: #fff;
+        border-radius: 18px;
+        overflow: hidden;
+        box-shadow: 0 1px 2px rgba(16, 24, 40, 0.06);
+      }
+      .thumb { height: 110px; display: grid; place-items: center; }
+      .thumb svg { width: 38px; height: 38px; opacity: 0.92; }
+      .meta { padding: 10px 12px 13px; }
+      .meta .name { font-size: 13px; font-weight: 600; }
+      .meta .price { font-size: 13px; font-weight: 700; color: #1597ab; margin-top: 2px; }
+      .fab {
+        position: fixed;
+        right: 18px;
+        bottom: 26px;
+        background: var(--seed);
+        color: #fff;
+        border-radius: 999px;
+        padding: 14px 20px;
+        font-weight: 600;
+        font-size: 14px;
+        box-shadow: 0 10px 24px rgba(34, 184, 207, 0.4);
+      }
+      .home-indicator {
+        position: fixed;
+        bottom: 8px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 120px;
+        height: 5px;
+        border-radius: 999px;
+        background: #111827;
+        opacity: 0.85;
+      }
+    </style>
+  </head>
+  <body>
+    <header>
+      <h1>CrossShop</h1>
+      <div class="icons"><span>&#9906;</span><span>&#128717;</span></div>
+    </header>
+    <div class="chips">
+      <div class="chip active">Tous</div>
+      <div class="chip">Mobile</div>
+      <div class="chip">Audio</div>
+      <div class="chip">Maison</div>
+    </div>
+    <div class="grid" id="grid"></div>
+    <div class="fab">Panier</div>
+    <div class="home-indicator"></div>
+    <script>
+      const products = [
+        { name: 'Casque Studio', price: '129,90 €', c1: '#22b8cf', c2: '#7de3ef' },
+        { name: 'Enceinte Mini', price: '69,00 €', c1: '#e8b14c', c2: '#f6d79a' },
+        { name: 'Lampe Nord', price: '44,50 €', c1: '#57cc99', c2: '#a8e6c6' },
+        { name: 'Clavier Slim', price: '89,00 €', c1: '#f47174', c2: '#f9b0b1' },
+      ];
+      const bag = '<svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><path d="M6 7h12l1 13H5L6 7Z"/><path d="M9 7a3 3 0 0 1 6 0"/></svg>';
+      document.getElementById('grid').innerHTML = products
+        .map(
+          (p) => `
+        <div class="card">
+          <div class="thumb" style="background:linear-gradient(140deg, ${p.c1}, ${p.c2})">${bag}</div>
+          <div class="meta">
+            <div class="name">${p.name}</div>
+            <div class="price">${p.price}</div>
+          </div>
+        </div>`,
+        )
+        .join('');
+    </script>
+  </body>
+</html>
