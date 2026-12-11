@@ -75,6 +75,18 @@ export interface CrossViewApi {
   };
   dialog: { saveFile: (defaultName: string) => Promise<string | null> };
   app: { onOpen: (cb: (payload: AppOpenPayload) => void) => () => void };
+  agent: {
+    info: () => Promise<{ url: string; token: string } | null>;
+    onProject: (cb: (payload: { root: string }) => void) => () => void;
+    onFile: (cb: (payload: { path: string; content: string }) => void) => () => void;
+    onFileSaved: (cb: (payload: { path: string }) => void) => () => void;
+    onPreview: (cb: (payload: { url: string | null; running: boolean }) => void) => () => void;
+    onReload: (cb: (payload: { ts: number }) => void) => () => void;
+    onGps: (cb: (payload: { lat: number; lng: number }) => void) => () => void;
+    onRotate: (cb: (payload: { landscape: boolean }) => void) => () => void;
+    onCaptureRequest: (cb: (payload: { id: number }) => void) => () => void;
+    captureReply: (id: number, rect: { x: number; y: number; width: number; height: number } | null) => void;
+  };
   screenshot: { save: (target: string, base64Png: string) => Promise<boolean> };
   window: {
     minimize: () => Promise<void>;

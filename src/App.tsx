@@ -6,6 +6,8 @@ import { FileExplorer } from './components/FileExplorer';
 import { CodeEditor } from './components/CodeEditor';
 import { PreviewPanel } from './components/PreviewPanel';
 import { TerminalDrawer } from './components/TerminalDrawer';
+import { WelcomeScreen } from './components/WelcomeScreen';
+import { LiveLayout } from './components/LiveLayout';
 import { StatusBar } from './components/StatusBar';
 import { useIde } from './hooks/useIde';
 import { isElectron } from './lib/bridge';
@@ -21,6 +23,7 @@ export default function App() {
   const [deviceId, setDeviceId] = useState(DEVICES[0].id);
   const [activity, setActivity] = useState<Activity>('explorer');
   const [maximized, setMaximized] = useState(false);
+  const [viewMode, setViewMode] = useState<'ide' | 'live'>('ide');
 
   const explorerWide = activity === 'explorer' || activity === 'search';
 
@@ -39,27 +42,39 @@ export default function App() {
           void window.crossView?.window.toggleMaximize().then(setMaximized);
         }}
       />
-      <Toolbar ide={ide} deviceId={deviceId} onDeviceChange={setDeviceId} />
+      <Toolbar
+        ide={ide}
+        deviceId={deviceId}
+        onDeviceChange={setDeviceId}
+        viewMode={viewMode}
+        onViewModeChange={setViewMode}
+      />
 
       <div className="flex min-h-0 flex-1">
         <ActivityBar active={activity} onSelect={setActivity} />
 
-        <div className="flex min-h-0 flex-1 gap-2 p-2">
-          <div className={explorerWide ? 'w-[20%] min-w-52 max-w-[340px]' : 'hidden'}>
-            <FileExplorer ide={ide} />
+        {viewMode === 'live' ? (
+          <LiveLayout ide={ide} deviceId={deviceId} />
+        ) : (
+          <div className="flex min-h-0 flex-1 gap-2 p-2">
+            <div className={explorerWide ? 'w-[20%] min-w-52 max-w-[340px]' : 'hidden'}>
+              <FileExplorer ide={ide} />
+            </div>
+            <div className="w-[40%] min-w-0">
+              {ide.root ? <CodeEditor ide={ide} /> : <WelcomeScreen ide={ide} />}
+            </div>
+            <div className="min-w-0 flex-1">
+              <PreviewPanel ide={ide} deviceId={deviceId} />
+            </div>
           </div>
-          <div className="w-[40%] min-w-0">
-            <CodeEditor ide={ide} />
-          </div>
-          <div className="min-w-0 flex-1">
-            <PreviewPanel ide={ide} deviceId={deviceId} />
-          </div>
-        </div>
+        )}
       </div>
 
-      <div className="px-2 pb-1">
-        <TerminalDrawer ide={ide} />
-      </div>
+      {viewMode === 'ide' && (
+        <div className="px-2 pb-1">
+          <TerminalDrawer ide={ide} />
+        </div>
+      )}
       <StatusBar ide={ide} />
     </div>
   );

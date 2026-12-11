@@ -72,6 +72,20 @@ const crossView = {
     onOpen: (cb: (payload: unknown) => void) => on('app:open', cb),
   },
 
+  agent: {
+    info: () => invoke<{ url: string; token: string } | null>('agent:info'),
+    onProject: (cb: (payload: { root: string }) => void) => on('agent:project', cb),
+    onFile: (cb: (payload: { path: string; content: string }) => void) => on('agent:file', cb),
+    onFileSaved: (cb: (payload: { path: string }) => void) => on('agent:file-saved', cb),
+    onPreview: (cb: (payload: { url: string | null; running: boolean }) => void) => on('agent:preview', cb),
+    onReload: (cb: (payload: { ts: number }) => void) => on('agent:reload', cb),
+    onGps: (cb: (payload: { lat: number; lng: number }) => void) => on('agent:gps', cb),
+    onRotate: (cb: (payload: { landscape: boolean }) => void) => on('agent:rotate', cb),
+    onCaptureRequest: (cb: (payload: { id: number }) => void) => on('agent:capture', cb),
+    captureReply: (id: number, rect: { x: number; y: number; width: number; height: number } | null) =>
+      ipcRenderer.send('agent:capture-reply', { id, rect }),
+  },
+
   screenshot: {
     save: (target: string, base64Png: string) =>
       invoke<boolean>('screenshot:save', target, base64Png),

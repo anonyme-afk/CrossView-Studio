@@ -112,12 +112,13 @@ export function FileExplorer({ ide }: ExplorerProps) {
       </div>
 
       {!ide.root ? (
-        <div className="flex flex-1 flex-col items-center justify-center gap-3 px-6 text-center">
-          <FolderOpen size={26} className="text-ink-500" />
-          <p className="text-xs leading-relaxed text-ink-400">
+        <div className="flex flex-1 flex-col items-center justify-center gap-3 px-4 text-center">
+          <FolderOpen size={24} className="text-ink-500" />
+          <p className="text-[11px] leading-relaxed text-ink-400">
             Aucun dossier ouvert.
             <br />
-            Utilisez <span className="text-ink-200">Ouvrir un dossier</span> pour charger un projet Flutter ou React Native.
+            Cliquez <span className="text-ink-200">Ouvrir un dossier</span> pour charger un
+            projet.
           </p>
         </div>
       ) : (

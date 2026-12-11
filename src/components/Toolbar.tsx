@@ -1,5 +1,7 @@
 import {
+  Columns2,
   FolderOpen,
+  LayoutPanelLeft,
   Play,
   RefreshCw,
   Smartphone,
@@ -14,9 +16,11 @@ interface ToolbarProps {
   ide: Ide;
   deviceId: string;
   onDeviceChange: (id: string) => void;
+  viewMode: 'ide' | 'live';
+  onViewModeChange: (mode: 'ide' | 'live') => void;
 }
 
-export function Toolbar({ ide, deviceId, onDeviceChange }: ToolbarProps) {
+export function Toolbar({ ide, deviceId, onDeviceChange, viewMode, onViewModeChange }: ToolbarProps) {
   const { project, previewUrl } = ide;
   return (
     <header className="flex h-12 shrink-0 items-center gap-2 px-3 no-select">
@@ -40,6 +44,31 @@ export function Toolbar({ ide, deviceId, onDeviceChange }: ToolbarProps) {
       </div>
 
       <div className="ml-auto flex items-center gap-2">
+        {/* Layout switch: IDE 3 columns or Live (preview | edit | logs). */}
+        <div className="flex items-center rounded-md border border-ink-700 bg-ink-850 p-0.5">
+          <button
+            type="button"
+            title="Disposition IDE (explorateur | éditeur | aperçu)"
+            aria-pressed={viewMode === 'ide'}
+            onClick={() => onViewModeChange('ide')}
+            className={`flex items-center gap-1 rounded px-2 py-1 text-[11px] ${
+              viewMode === 'ide' ? 'bg-ink-700 text-white' : 'text-ink-400 hover:text-ink-200'
+            }`}
+          >
+            <LayoutPanelLeft size={12} /> IDE
+          </button>
+          <button
+            type="button"
+            title="Disposition Live (aperçu | édition | logs)"
+            aria-pressed={viewMode === 'live'}
+            onClick={() => onViewModeChange('live')}
+            className={`flex items-center gap-1 rounded px-2 py-1 text-[11px] ${
+              viewMode === 'live' ? 'bg-ink-700 text-white' : 'text-ink-400 hover:text-ink-200'
+            }`}
+          >
+            <Columns2 size={12} /> Live
+          </button>
+        </div>
         <div className="flex items-center gap-1.5 rounded-md border border-ink-700 bg-ink-850 px-2 py-1">
           <Smartphone size={13} className="text-ink-300" />
           <select

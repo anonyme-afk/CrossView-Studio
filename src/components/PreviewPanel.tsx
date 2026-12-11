@@ -70,9 +70,12 @@ export function PreviewPanel({ ide, deviceId }: PreviewPanelProps) {
     );
   };
 
-  const showDual = tab === 'dual';
-  const showAndroid = tab === 'android' || showDual;
-  const showIos = tab === 'ios' || showDual;
+  // In fullscreen the dual view falls back to the selected device so the
+  // user can still switch Android/iOS with the tabs.
+  const effectiveTab: Tab = fullscreen && tab === 'dual' ? 'ios' : tab;
+  const showDual = effectiveTab === 'dual';
+  const showAndroid = effectiveTab === 'android' || showDual;
+  const showIos = effectiveTab === 'ios' || showDual;
 
   return (
     <section
@@ -120,7 +123,7 @@ export function PreviewPanel({ ide, deviceId }: PreviewPanelProps) {
         </div>
       </div>
 
-      <div className="min-h-0 flex-1 overflow-auto p-3">
+      <div className="min-h-0 flex-1 overflow-auto p-3" data-preview-area>
         <div className={`grid h-full gap-3 ${showDual ? 'grid-cols-2' : 'grid-cols-1'}`}>
           {showAndroid && (
             <div className="flex min-h-0 min-w-0 flex-col overflow-hidden rounded-lg border border-ink-700 bg-ink-900">

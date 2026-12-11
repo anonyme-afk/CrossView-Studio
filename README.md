@@ -39,6 +39,9 @@ fidélité, dans la même fenêtre.
 | **Composants iOS** | Konsta UI 5.6 (Tailwind, MIT) : composants Cupertino pixel-perfect dans le simulateur. |
 | **Terminal** | Tiroir rétractable redimensionnable, logs en direct Flutter / Expo / ADB / émulateur, erreurs colorées. |
 | **Statut** | Barre inférieure : branche, erreurs, état de l'émulateur, orientation, type de projet, encodage. |
+| **Accueil** | Écran de bienvenue façon VS Code quand aucun projet n'est ouvert : actions rapides, projets récents, URL et token de l'API agent. |
+| **Disposition Live** | Vue `Aperçu → Édition → Logs` en une seule colonne empilée, bascule IDE/Live dans la barre d'outils. |
+| **Pilotage par IA** | API HTTP locale (127.0.0.1) + CLI `crossview` : un agent IA peut ouvrir des projets, modifier des fichiers, lancer les aperçus, lire les logs et capturer l'écran. |
 
 ---
 
@@ -152,6 +155,36 @@ Le cadre reproduit : Dynamic Island (iPhone 16/15 Pro), encoche, barre d'état i
 proposés dans le sélecteur (iPhone 16 Pro, iPhone 16, iPhone SE, Pixel 9, Pixel 7).
 
 ---
+
+## Piloter l'IDE par IA
+
+CrossView Studio démarre une **API locale** (`http://127.0.0.1:47823`) protégée par un token.
+Elle permet à un agent IA, un script ou un humain de tout piloter depuis un terminal :
+
+```bash
+# Depuis un terminal, avec l'application ouverte :
+crossview status                 # projet, fichiers ouverts, logs récents
+crossview open "C:\mon_projet"   # ouvrir un dossier
+crossview preview start          # lancer l'aperçu iOS
+crossview build                  # aperçu + lancement sur l'émulateur Android
+crossview logs --follow          # suivre les logs en direct
+crossview screenshot --save shot.png   # capturer la zone d'aperçu
+crossview android gps 48.85 2.35  # envoyer une position GPS
+crossview api POST /file/save '{"path":"…","content":"…"}'
+```
+
+Équivalent en appel direct :
+
+```bash
+curl -H "Authorization: Bearer <token>" http://127.0.0.1:47823/state
+```
+
+Le token et l'URL sont écrits dans `%APPDATA%\CrossView Studiogent.json`
+(également affichés sur l'écran d'accueil). L'API écoute uniquement sur `127.0.0.1`.
+
+Routes principales : `GET /state`, `GET /tree`, `POST /open`, `POST /file/save`,
+`POST /preview/start`, `POST /build`, `POST /reload`, `GET /screenshot`,
+`GET /logs`, `GET /events` (SSE), `/android/*`. Un `GET /` liste toutes les routes.
 
 ## Raccourcis
 

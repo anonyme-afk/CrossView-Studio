@@ -4,6 +4,9 @@ import path from 'node:path';
 import { registerIpcHandlers } from './services/ipc';
 import { startPreview } from './services/preview';
 import { detectProject } from './services/filesystem';
+import { startAgentServer } from './services/agentServer';
+import { openProject } from './services/actions';
+import { runCli } from './cli';
 
 const VITE_DEV_SERVER_URL = process.env['VITE_DEV_SERVER_URL'];
 
@@ -158,12 +161,37 @@ function createWindow() {
   });
 }
 
-app.whenReady().then(() => {
+// --cli <commande> ... drives a running instance from the terminal and exits.
+if (process.argv.includes('--cli')) {
+  const index = process.argv.indexOf('--cli');
+  app.whenReady().then(async () => {
+    await runCli(process.argv.slice(index + 1));
+    app.exit(0);
+  });
+} else app.whenReady().then(async () => {
   registerIpcHandlers(() => mainWindow);
   ipcMain.on('app:version', (event) => {
     event.returnValue = app.getVersion();
   });
   createWindow();
+
+  try {
+    const agent = await startAgentServer();
+    const dir = app.getPath('userData');
+    fs.mkdirSync(dir, { recursive: true });
+    fs.writeFileSync(
+      path.join(dir, 'agent.json'),
+      JSON.stringify({ url: agent.url, token: agent.token }, null, 2),
+    );
+  } catch (error) {
+    console.error('agent server failed:', error);
+  }
+
+  // A folder passed on the command line opens in the shared session too,
+  // so agents and the UI agree on the current project.
+  if (options.project) {
+    void openProject(options.project.root).catch(() => undefined);
+  }
 
   app.on('activate', () => {
     if (BrowserWindow.getAllWindows().length === 0) createWindow();

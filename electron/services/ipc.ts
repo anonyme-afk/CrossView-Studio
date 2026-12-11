@@ -40,6 +40,8 @@ import {
   tapAndroid,
 } from './android';
 import { previewStatus, startPreview, stopPreview } from './preview';
+import { bindActionsWindow, captureReply, openProject } from './actions';
+import { agentInfo } from './agentServer';
 import { bindWatcherWindow, startWatching, stopWatching } from './watcher';
 
 // Central IPC registration: every channel exposed in preload.ts is handled here.
@@ -51,6 +53,7 @@ export function registerIpcHandlers(getWindow: () => BrowserWindow | null) {
   bindLogWindow(getWindow);
   bindAndroidWindow(getWindow);
   bindWatcherWindow(getWindow);
+  bindActionsWindow(getWindow);
 
   // ---- workspace ----
   ipcMain.handle('workspace:openFolder', async () => {
@@ -63,7 +66,7 @@ export function registerIpcHandlers(getWindow: () => BrowserWindow | null) {
     if (result.canceled || result.filePaths.length === 0) return { canceled: true };
     const root = result.filePaths[0];
     currentRoot = root;
-    log('system', `Dossier ouvert : ${root}`);
+    await openProject(root);
     return { canceled: false, root };
   });
 
@@ -170,6 +173,11 @@ export function registerIpcHandlers(getWindow: () => BrowserWindow | null) {
     return win.isMaximized();
   });
   ipcMain.handle('window:close', () => getWindow()?.close());
+  // The renderer answers the screenshot request with the preview panel bounds.
+  ipcMain.on('agent:capture-reply', (_e, payload: { id: number; rect: { x: number; y: number; width: number; height: number } | null }) => {
+    captureReply(payload.id, payload.rect);
+  });
+  ipcMain.handle('agent:info', () => agentInfo());
   ipcMain.handle('window:isMaximized', () => getWindow()?.isMaximized() ?? false);
   ipcMain.handle('window:confirmClose', async (_e, detail: string) => {
     const win = getWindow();

@@ -38,6 +38,7 @@ export function useIde() {
   const [selectedAvd, setSelectedAvd] = useState<string | null>(null);
   const [toolchainProblems, setToolchainProblems] = useState<string[]>([]);
   const [deviceLabel, setDeviceLabel] = useState<string | null>(null);
+  const [agentInfo, setAgentInfo] = useState<{ url: string; token: string } | null>(null);
   const rootRef = useRef<string | null>(null);
   rootRef.current = root;
 
@@ -54,9 +55,38 @@ export function useIde() {
   // ---- bridge subscriptions ----
   useEffect(() => {
     if (!window.crossView) return;
+    void api().agent.info().then(setAgentInfo);
     const offLog = api().logs.onLine(pushLog);
     const offFrame = api().android.onFrame((frame) => {
       setAndroidFrame({ data: frame.data, width: frame.width, height: frame.height });
+    });
+    // Agent-driven changes (CLI or AI) update the visible UI as well.
+    const offAgentProject = api().agent.onProject(({ root }) => {
+      setRoot(root);
+      setTreeVersion((v) => v + 1);
+    });
+    const offAgentFile = api().agent.onFile(({ path, content }) => {
+      const name = path.split(/[\/]/).pop() ?? path;
+      setOpenFiles((prev) => {
+        const existing = prev.find((f) => f.path === path);
+        if (existing) return prev.map((f) => (f.path === path ? { ...f, content, saved: content, dirty: false } : f));
+        return [...prev, { path, name, content, saved: content, dirty: false }];
+      });
+      setActivePath(path);
+    });
+    const offAgentSaved = api().agent.onFileSaved(({ path }) => {
+      setOpenFiles((prev) => prev.map((f) => (f.path === path ? { ...f, saved: f.content, dirty: false } : f)));
+    });
+    const offAgentPreview = api().agent.onPreview(({ url }) => setPreviewUrl(url));
+    const offAgentReload = api().agent.onReload(() => setHotReloadKey((k) => k + 1));
+    // Region capture: report the preview area bounds to the main process.
+    const offCapture = api().agent.onCaptureRequest(({ id }) => {
+      const el = document.querySelector('[data-preview-area]');
+      const rect = el?.getBoundingClientRect();
+      api().agent.captureReply(
+        id,
+        rect ? { x: rect.x, y: rect.y, width: rect.width, height: rect.height } : null,
+      );
     });
     const offWatch = api().watcher.onChanged((events: WatcherEvent[]) => {
       // Auto hot-reload: refresh the preview iframe and the tree.
@@ -67,6 +97,12 @@ export function useIde() {
       offLog();
       offFrame();
       offWatch();
+      offAgentProject();
+      offAgentFile();
+      offAgentSaved();
+      offAgentPreview();
+      offAgentReload();
+      offCapture();
     };
   }, [pushLog]);
 
@@ -275,6 +311,7 @@ export function useIde() {
     selectedAvd,
     toolchainProblems,
     deviceLabel,
+    agentInfo,
     setSelectedAvd,
     setActivePath,
     openFolder,
