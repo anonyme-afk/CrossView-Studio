@@ -81,7 +81,8 @@ export function PreviewPanel({ ide, deviceId }: PreviewPanelProps) {
     <section
       className={
         fullscreen
-          ? 'fixed inset-0 z-50 flex min-h-0 min-w-0 flex-col border border-ink-700 bg-ink-950'
+          ? // Overlay below the title bar (40px) so minimise/close stay usable.
+            'fixed inset-x-0 bottom-0 top-10 z-40 flex min-h-0 min-w-0 flex-col border border-ink-700 bg-ink-950'
           : 'panel flex h-full min-h-0 min-w-0 flex-col'
       }
     >
@@ -133,8 +134,10 @@ export function PreviewPanel({ ide, deviceId }: PreviewPanelProps) {
                   platform="android"
                   label="Android"
                   deviceName="Émulateur AVD"
-                  width={device.id.startsWith('iphone') ? 412 : device.w}
-                  height={device.id.startsWith('iphone') ? 892 : device.h}
+                  // The Android pane always mirrors a phone-shaped emulator,
+                  // whatever iOS device is selected in the toolbar.
+                  width={412}
+                  height={892}
                   notch="punch"
                   landscape={landscape}
                 >

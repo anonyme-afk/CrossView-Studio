@@ -11,7 +11,7 @@ interface FrameProps {
   label: string;
   platform: 'ios' | 'android';
   deviceName: string;
-  notch: 'island' | 'punch' | 'home';
+  notch: 'island' | 'notch' | 'punch' | 'home';
   onScreenshot?: () => void;
 }
 
@@ -84,6 +84,9 @@ export function DeviceFrame({
           {/* Notch / Dynamic Island */}
           {platform === 'ios' && notch === 'island' && (
             <div className="pointer-events-none absolute left-1/2 top-2 z-30 h-[26px] w-[92px] -translate-x-1/2 rounded-full bg-black" />
+          )}
+          {platform === 'ios' && notch === 'notch' && (
+            <div className="pointer-events-none absolute left-1/2 top-0 z-30 h-[24px] w-[150px] -translate-x-1/2 rounded-b-2xl bg-black" />
           )}
           {platform === 'ios' && notch === 'home' && (
             <div className="pointer-events-none absolute left-1/2 top-0 z-30 h-[22px] w-[130px] -translate-x-1/2 rounded-b-2xl bg-black" />

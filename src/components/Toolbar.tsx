@@ -8,7 +8,6 @@ import {
   Square,
   ChevronDown,
 } from 'lucide-react';
-import { Logo } from './Logo';
 import type { Ide } from '../hooks/useIde';
 import { DEVICES } from '../lib/utils';
 
@@ -24,14 +23,6 @@ export function Toolbar({ ide, deviceId, onDeviceChange, viewMode, onViewModeCha
   const { project, previewUrl } = ide;
   return (
     <header className="flex h-12 shrink-0 items-center gap-2 px-3 no-select">
-      <div className="flex items-center gap-2 pr-2">
-        <Logo size={24} />
-        <div className="leading-tight">
-          <div className="text-[13px] font-semibold tracking-wide text-ink-100">CrossView Studio</div>
-          <div className="text-[10px] text-ink-400">CrossView Studio</div>
-        </div>
-      </div>
-
       <div className="mx-1 h-6 w-px bg-ink-700" />
 
       <ToolButton icon={<FolderOpen size={15} />} label="Ouvrir un dossier" onClick={() => void ide.openFolder()} primary />

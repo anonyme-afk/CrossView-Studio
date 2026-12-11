@@ -29,7 +29,10 @@ export function TitleBar({ ide, maximized, onToggleMaximize }: TitleBarProps) {
   }, [dirtyCount]);
 
   return (
-    <div className="drag-region flex h-10 shrink-0 items-stretch border-b border-ink-800 bg-ink-900">
+    <div
+      className="drag-region flex h-10 shrink-0 items-stretch border-b border-ink-800 bg-ink-900"
+      onDoubleClick={onToggleMaximize}
+    >
       <div className="flex items-center gap-2 px-3">
         <Logo size={18} />
         <span className="text-[12px] font-semibold tracking-wide text-ink-100">
@@ -78,10 +81,10 @@ function WindowButton({
       title={title}
       aria-label={title}
       onClick={onClick}
-      className={`flex h-full w-12 items-center justify-center transition-colors ${
+      className={`flex h-full w-[46px] items-center justify-center border-l border-ink-800 transition-colors ${
         danger
-          ? 'text-ink-300 hover:bg-danger hover:text-white'
-          : 'text-ink-300 hover:bg-ink-700 hover:text-white'
+          ? 'text-ink-200 hover:bg-danger hover:text-white'
+          : 'text-ink-200 hover:bg-ink-700 hover:text-white'
       }`}
     >
       {children}

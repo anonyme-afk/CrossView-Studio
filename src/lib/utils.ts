@@ -71,11 +71,35 @@ export function formatTime(ts: number): string {
 }
 
 export const DEVICES = [
+  // iPhone family (logical points, notch style)
+  { id: 'iphone-17-pro-max', label: 'iPhone 17 Pro Max', w: 440, h: 956, notch: 'island' as const },
+  { id: 'iphone-17-pro', label: 'iPhone 17 Pro', w: 402, h: 874, notch: 'island' as const },
+  { id: 'iphone-17', label: 'iPhone 17', w: 402, h: 874, notch: 'island' as const },
+  { id: 'iphone-air', label: 'iPhone Air', w: 420, h: 912, notch: 'island' as const },
+  { id: 'iphone-16-pro-max', label: 'iPhone 16 Pro Max', w: 440, h: 956, notch: 'island' as const },
   { id: 'iphone-16-pro', label: 'iPhone 16 Pro', w: 402, h: 874, notch: 'island' as const },
+  { id: 'iphone-16-plus', label: 'iPhone 16 Plus', w: 430, h: 932, notch: 'island' as const },
   { id: 'iphone-16', label: 'iPhone 16', w: 393, h: 852, notch: 'island' as const },
-  { id: 'iphone-se', label: 'iPhone SE (3e)', w: 375, h: 667, notch: 'home' as const },
+  { id: 'iphone-15-pro-max', label: 'iPhone 15 Pro Max', w: 430, h: 932, notch: 'island' as const },
+  { id: 'iphone-15-pro', label: 'iPhone 15 Pro', w: 393, h: 852, notch: 'island' as const },
+  { id: 'iphone-15', label: 'iPhone 15', w: 393, h: 852, notch: 'island' as const },
+  { id: 'iphone-14-pro-max', label: 'iPhone 14 Pro Max', w: 430, h: 932, notch: 'island' as const },
+  { id: 'iphone-14', label: 'iPhone 14', w: 390, h: 844, notch: 'notch' as const },
+  { id: 'iphone-13-mini', label: 'iPhone 13 mini', w: 375, h: 812, notch: 'notch' as const },
+  { id: 'iphone-13', label: 'iPhone 13', w: 390, h: 844, notch: 'notch' as const },
+  { id: 'iphone-12-pro', label: 'iPhone 12 Pro', w: 390, h: 844, notch: 'notch' as const },
+  { id: 'iphone-11', label: 'iPhone 11', w: 414, h: 896, notch: 'notch' as const },
+  { id: 'iphone-xr', label: 'iPhone XR', w: 414, h: 896, notch: 'notch' as const },
+  { id: 'iphone-x', label: 'iPhone X', w: 375, h: 812, notch: 'notch' as const },
+  { id: 'iphone-8-plus', label: 'iPhone 8 Plus', w: 414, h: 736, notch: 'home' as const },
+  { id: 'iphone-8', label: 'iPhone 8', w: 375, h: 667, notch: 'home' as const },
+  { id: 'iphone-se-3', label: 'iPhone SE (3e)', w: 375, h: 667, notch: 'home' as const },
+  // Android reference sizes
+  { id: 'pixel-9-pro', label: 'Pixel 9 Pro', w: 412, h: 916, notch: 'punch' as const },
   { id: 'pixel-9', label: 'Pixel 9', w: 412, h: 916, notch: 'punch' as const },
+  { id: 'pixel-8', label: 'Pixel 8', w: 412, h: 915, notch: 'punch' as const },
   { id: 'pixel-7', label: 'Pixel 7', w: 412, h: 892, notch: 'punch' as const },
+  { id: 'galaxy-s24', label: 'Galaxy S24', w: 360, h: 780, notch: 'punch' as const },
 ];
 
 export type DevicePreset = (typeof DEVICES)[number];
