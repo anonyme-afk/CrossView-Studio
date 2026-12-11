@@ -28,6 +28,8 @@ fidélité, dans la même fenêtre.
 | Domaine | Détail |
 | --- | --- |
 | **Interface** | Layout 3 colonnes type VS Code / Xcode : barre d'activité, explorateur, éditeur, aperçu. Panneaux flottants, thème sombre « obsidienne » inspiré d'Antigravity. |
+| **Fenêtre** | Barre de titre personnalisée : logo, indicateur de fichiers non sauvegardés, boutons réduire / agrandir / fermer, garde-fou avant fermeture. |
+| **Langages** | Dart, TypeScript, JSX, JSON, YAML, XML, Kotlin, Java, **Swift**… tout fichier texte est éditable. |
 | **Explorateur** | Arborescence interactive : création, renommage, suppression de fichiers et dossiers, filtre, rafraîchissement. |
 | **Éditeur** | Monaco Editor (`@monaco-editor/react`) embarqué hors ligne, coloration Dart / TS / JSX / JSON / YAML / XML, onglets multiples, indicateur de modification. |
 | **Aperçu Android** | Émulateur **réel** via le SDK Android (`adb` + `emulator`) : flux vidéo de l'écran, clics et glissements à la souris, rotation, GPS. |
@@ -136,6 +138,7 @@ rendu web du projet dans un cadre iPhone reproduisant Cupertino (≈ 90 % visuel
 pas un runtime iOS réel).
 
 - Flutter : `flutter run -d web-server --web-port <libre> --dart-define=CROSSVIEW_PLATFORM=ios`
+- Swift / Xcode : page informative (l'édition fonctionne, l'aperçu natif exige macOS + Xcode)
 - Expo / React Native : `npx expo start --web --port <libre>`
 - Maquette HTML : serveur statique interne (sert `index.html` et ses ressources)
 

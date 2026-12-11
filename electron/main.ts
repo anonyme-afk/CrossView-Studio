@@ -55,6 +55,9 @@ function createWindow() {
   mainWindow = new BrowserWindow({
     width: 1500,
     height: 940,
+    // Custom title bar rendered in the app (controls exposed via the bridge).
+    frame: false,
+    hasShadow: true,
     show: !captureMode,
     minWidth: 1100,
     minHeight: 680,

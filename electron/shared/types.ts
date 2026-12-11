@@ -1,6 +1,12 @@
 // Shared contracts between the Electron main process and the React renderer.
 
-export type ProjectKind = 'flutter' | 'react-native' | 'expo' | 'static-web' | 'unknown';
+export type ProjectKind =
+  | 'flutter'
+  | 'react-native'
+  | 'expo'
+  | 'static-web'
+  | 'swift'
+  | 'unknown';
 
 export interface ProjectInfo {
   root: string;

@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <title>Swift · CrossView Studio</title>
+    <style>
+      body { margin: 0; font-family: -apple-system, "SF Pro Text", "Segoe UI", sans-serif;
+             background: #f7f8fa; color: #111827; display: flex; min-height: 100vh;
+             align-items: center; justify-content: center; padding: 24px; box-sizing: border-box; }
+      .card { background: #fff; border-radius: 20px; padding: 24px; max-width: 300px;
+              box-shadow: 0 1px 3px rgba(16,24,40,.08); }
+      h1 { font-size: 18px; margin: 0 0 8px; }
+      p { font-size: 13px; line-height: 1.55; color: #4b5563; margin: 0 0 10px; }
+      code { background: #eef2f6; padding: 1px 5px; border-radius: 5px; font-size: 12px; }
+      .ok { color: #0f766e; font-weight: 600; }
+      .warn { color: #b45309; font-weight: 600; }
+    </style>
+  </head>
+  <body>
+    <div class="card">
+      <h1>Projet Swift / Xcode</h1>
+      <p><span class="ok">Édition complète :</span> ouverture, navigation, coloration Swift,
+        sauvegarde et hot reload des fichiers fonctionnent normalement.</p>
+      <p><span class="warn">Aperçu iOS :</span> une app SwiftUI native nécessite macOS,
+        Xcode et le simulateur iOS. Sous Windows, aucune prévisualisation web n'est possible.</p>
+      <p>Le cadre iPhone reste disponible pour tester la maquette Cupertino, et le panneau
+        Android peut exécuter des projets Kotlin/Java via le SDK Android.</p>
+      <p><code>swift build</code> · <code>xcodebuild -scheme …</code></p>
+    </div>
+  </body>
+</html>

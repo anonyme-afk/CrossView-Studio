@@ -170,6 +170,21 @@ export function registerIpcHandlers(getWindow: () => BrowserWindow | null) {
     return win.isMaximized();
   });
   ipcMain.handle('window:close', () => getWindow()?.close());
+  ipcMain.handle('window:isMaximized', () => getWindow()?.isMaximized() ?? false);
+  ipcMain.handle('window:confirmClose', async (_e, detail: string) => {
+    const win = getWindow();
+    if (!win) return true;
+    const { response } = await dialog.showMessageBox(win, {
+      type: 'warning',
+      buttons: ['Annuler', 'Fermer'],
+      defaultId: 0,
+      cancelId: 0,
+      noLink: true,
+      message: 'Fermer CrossView Studio ?',
+      detail,
+    });
+    return response === 1;
+  });
 }
 
 /** Exported for tests / future integrations that need a detached process. */

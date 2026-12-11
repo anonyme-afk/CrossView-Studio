@@ -11,7 +11,7 @@
     "dev": "vite",
     "typecheck": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.electron.json",
     "build:renderer": "vite build",
-    "build": "npm run typecheck && npm run build:renderer && tsc -p tsconfig.electron.json",
+    "build": "npm run typecheck && npm run build:renderer && tsc -p tsconfig.electron.json && node scripts/copy-swift-preview.mjs",
     "start": "electron .",
     "dist": "npm run build && electron-builder --win --publish never",
     "dist:dir": "npm run build && electron-builder --win --dir",

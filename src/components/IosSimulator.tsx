@@ -26,13 +26,16 @@ import {
 import {
   Bell,
   Compass,
+  Headphones,
+  Keyboard,
+  Lightbulb,
+  Speaker,
   Heart,
   Home,
   MapPin,
   Plus,
   Settings,
   ShoppingBag,
-  Star,
   User,
   Wifi,
 } from 'lucide-react';
@@ -47,6 +50,13 @@ type Tab = 'home' | 'explore' | 'cart' | 'profile';
 
 interface IosSimulatorProps {
   ide: Ide;
+}
+
+function ProductIcon({ name }: { name: string }) {
+  if (name.includes('Casque')) return <Headphones size={17} />;
+  if (name.includes('Enceinte')) return <Speaker size={17} />;
+  if (name.includes('Lampe')) return <Lightbulb size={17} />;
+  return <Keyboard size={17} />;
 }
 
 export function IosSimulator({ ide }: IosSimulatorProps) {
@@ -99,18 +109,19 @@ export function IosSimulator({ ide }: IosSimulatorProps) {
             />
 
             <BlockTitle>À la une</BlockTitle>
-            <Card className="mx-4">
-              <div className="flex items-center gap-3 p-1">
-                <div className="flex h-12 w-12 items-center justify-center rounded-2xl bg-accent-500/15">
-                  <ShoppingBag size={22} className="text-accent-500" />
+            <Card className="mx-4 overflow-hidden">
+              <div className="bg-gradient-to-br from-accent-500 to-[#7c4dff] px-4 py-4 text-white">
+                <div className="text-[11px] font-medium uppercase tracking-wider opacity-80">
+                  Collection
                 </div>
-                <div className="min-w-0 flex-1">
-                  <div className="text-[15px] font-semibold">Nouvelle collection</div>
-                  <div className="truncate text-[13px] text-black/50">
-                    Livraison offerte dès 50 €
-                  </div>
-                </div>
-                <Button small onClick={() => setSheetOpen(true)}>
+                <div className="mt-0.5 text-[19px] font-bold leading-tight">Nouvelle collection</div>
+                <div className="mt-1 text-[12px] opacity-85">Livraison offerte dès 50 €</div>
+                <Button
+                  small
+                  rounded
+                  className="mt-3 k-color-brand-primary"
+                  onClick={() => setSheetOpen(true)}
+                >
                   Voir
                 </Button>
               </div>
@@ -125,10 +136,12 @@ export function IosSimulator({ ide }: IosSimulatorProps) {
                   subtitle={product.price}
                   media={
                     <span
-                      className="flex h-8 w-8 items-center justify-center rounded-lg text-white"
-                      style={{ background: product.color }}
+                      className="flex h-9 w-9 items-center justify-center rounded-xl text-white shadow-sm"
+                      style={{
+                        background: `linear-gradient(135deg, ${product.color}, ${product.color}99)`,
+                      }}
                     >
-                      <Star size={15} />
+                      <ProductIcon name={product.name} />
                     </span>
                   }
                   after={

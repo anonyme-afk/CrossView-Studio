@@ -81,6 +81,8 @@ const crossView = {
     minimize: () => invoke<void>('window:minimize'),
     toggleMaximize: () => invoke<boolean>('window:toggleMaximize'),
     close: () => invoke<void>('window:close'),
+    isMaximized: () => invoke<boolean>('window:isMaximized'),
+    confirmClose: (detail: string) => invoke<boolean>('window:confirmClose', detail),
   },
 };
 

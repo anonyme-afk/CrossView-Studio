@@ -80,6 +80,8 @@ export interface CrossViewApi {
     minimize: () => Promise<void>;
     toggleMaximize: () => Promise<boolean>;
     close: () => Promise<void>;
+    isMaximized: () => Promise<boolean>;
+    confirmClose: (detail: string) => Promise<boolean>;
   };
 }
 

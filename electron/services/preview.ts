@@ -160,8 +160,15 @@ export async function startPreview(root: string, kind: ProjectKind): Promise<Pre
     cmd = npx;
     args = ['expo', 'start', '--web', '--port', String(port), '--non-interactive'];
     state.url = `http://127.0.0.1:${port}`;
+  } else if (kind === 'swift') {
+    // Native Swift UI cannot run in a browser: serve a documentation page
+    // explaining what works (editing) and what needs a Mac + Xcode simulator.
+    state.server = await startStaticServer(path.join(__dirname, 'swift-preview'), port);
+    state.url = `http://127.0.0.1:${port}`;
+    log('preview', 'Projet Swift : aperçu informatif (édition complète disponible)');
+    return previewStatus();
   } else {
-    throw new Error('Projet non reconnu (Flutter / React Native / Expo / HTML attendu)');
+    throw new Error('Projet non reconnu (Flutter / React Native / Expo / HTML / Swift attendu)');
   }
 
   log('preview', `Démarrage preview iOS : ${path.basename(cmd)} ${args.join(' ')}`);

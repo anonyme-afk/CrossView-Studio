@@ -142,6 +142,34 @@ export async function removeEntry(root: string, target: string): Promise<FileOpe
   }
 }
 
+/** Depth-limited search for the first matching file, to keep detection fast. */
+function findFirst(
+  root: string,
+  match: (file: string) => boolean,
+  maxDepth: number,
+): string | null {
+  const walk = (dir: string, depth: number): string | null => {
+    if (depth > maxDepth) return null;
+    let entries: fs.Dirent[];
+    try {
+      entries = fs.readdirSync(dir, { withFileTypes: true });
+    } catch {
+      return null;
+    }
+    for (const entry of entries) {
+      if (IGNORED.has(entry.name) || entry.name.startsWith('.')) continue;
+      const full = path.join(dir, entry.name);
+      if (entry.isFile() && match(entry.name)) return path.relative(root, full);
+      if (entry.isDirectory()) {
+        const found = walk(full, depth + 1);
+        if (found) return found;
+      }
+    }
+    return null;
+  };
+  return walk(root, 0);
+}
+
 export async function detectProject(root: string): Promise<ProjectInfo> {
   const has = (rel: string) => fs.existsSync(path.join(root, rel));
   const pkgPath = path.join(root, 'package.json');
@@ -174,6 +202,14 @@ export async function detectProject(root: string): Promise<ProjectInfo> {
     kind = 'static-web';
     detail = 'Maquette HTML (preview statique)';
     entryHint = 'index.html';
+  } else {
+    // Native projects are fully editable; their preview needs a device/emulator.
+    const swiftFiles = findFirst(root, (f) => f.endsWith('.swift'), 2);
+    if (swiftFiles || has('Package.swift')) {
+      kind = 'swift';
+      detail = 'Swift / Xcode (aperçu via simulateur requis)';
+      entryHint = swiftFiles ?? 'Package.swift';
+    }
   }
 
   return { root, name: path.basename(root), kind, detail, entryHint };

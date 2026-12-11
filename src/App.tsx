@@ -1,5 +1,6 @@
 import { useState } from 'react';
 import { Toolbar } from './components/Toolbar';
+import { TitleBar } from './components/TitleBar';
 import { ActivityBar, type Activity } from './components/ActivityBar';
 import { FileExplorer } from './components/FileExplorer';
 import { CodeEditor } from './components/CodeEditor';
@@ -19,6 +20,7 @@ export default function App() {
   const ide = useIde();
   const [deviceId, setDeviceId] = useState(DEVICES[0].id);
   const [activity, setActivity] = useState<Activity>('explorer');
+  const [maximized, setMaximized] = useState(false);
 
   const explorerWide = activity === 'explorer' || activity === 'search';
 
@@ -30,6 +32,13 @@ export default function App() {
           Electron.
         </div>
       )}
+      <TitleBar
+        ide={ide}
+        maximized={maximized}
+        onToggleMaximize={() => {
+          void window.crossView?.window.toggleMaximize().then(setMaximized);
+        }}
+      />
       <Toolbar ide={ide} deviceId={deviceId} onDeviceChange={setDeviceId} />
 
       <div className="flex min-h-0 flex-1">
