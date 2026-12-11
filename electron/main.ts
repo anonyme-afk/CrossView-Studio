@@ -119,7 +119,7 @@ function createWindow() {
         if (!mainWindow) return;
         if (process.env['CROSSVIEW_DEBUG_DOM']) {
           const info = await mainWindow.webContents.executeJavaScript(
-            `JSON.stringify({ html: document.body.innerHTML.length, panels: document.querySelectorAll('.panel').length, text: document.body.innerText.slice(0, 300) })`,
+            `JSON.stringify({ html: document.body.innerHTML.length, panels: document.querySelectorAll('.panel').length, text: document.body.innerText.slice(0, 300), ios: document.querySelector('.k-page, [class*=navbar]')?.innerText?.slice(0,200) ?? null })`,
           );
           console.log('DOM DEBUG:', info);
         }

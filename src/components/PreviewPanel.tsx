@@ -12,6 +12,7 @@ import {
   WifiOff,
 } from 'lucide-react';
 import { DeviceFrame } from './DeviceFrames';
+import { IosSimulator } from './IosSimulator';
 import type { Ide } from '../hooks/useIde';
 import { api } from '../lib/bridge';
 import { DEVICES } from '../lib/utils';
@@ -362,27 +363,8 @@ function IosPreview({ ide }: { ide: Ide }) {
     return () => clearTimeout(timer);
   }, [url, ide.hotReloadKey]);
 
-  if (!url) {
-    return (
-      <div className="flex h-full flex-col items-center justify-center gap-3 bg-gradient-to-b from-[#f7f8fa] to-[#e9edf2] px-6 text-center">
-        <div className="flex h-14 w-14 items-center justify-center rounded-[18px] bg-gradient-to-br from-accent-500 to-accent-600 shadow-lg">
-          <span className="text-2xl font-bold text-white">T</span>
-        </div>
-        <div className="text-[14px] font-semibold text-[#111827]">CrossView Preview</div>
-        <p className="max-w-52 text-[10.5px] leading-relaxed text-[#6b7280]">
-          Lancez la build pour afficher ici le rendu Cupertino de votre application dans un cadre
-          iPhone.
-        </p>
-        <div className="flex gap-1.5">
-          {['Cupertino', 'Hot Reload', 'Safe Area'].map((tag) => (
-            <span key={tag} className="rounded-full bg-[#e5e7eb] px-2 py-0.5 text-[9px] text-[#4b5563]">
-              {tag}
-            </span>
-          ))}
-        </div>
-      </div>
-    );
-  }
+  // No project running: show the native Konsta UI home screen.
+  if (!url) return <IosSimulator ide={ide} />;
 
   return (
     <div className="relative h-full w-full bg-white">

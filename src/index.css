@@ -1,4 +1,6 @@
 @import "tailwindcss";
+/* Konsta UI: iOS/Material mobile components (MIT). */
+@import "konsta/react/theme.css";
 
 /* CrossView Studio palette, aligned on the Antigravity dark design system:
    obsidian canvas, raised panels, sapphire accent. */
@@ -22,6 +24,7 @@
   --color-danger: #f2686b;
   --color-warn: #e8b14c;
   --color-ok: #57cc99;
+  --color-brand-primary: #3279f9;
   --font-sans: "Inter", "Segoe UI", system-ui, sans-serif;
   --font-mono: "JetBrains Mono", "Cascadia Code", Consolas, monospace;
 }

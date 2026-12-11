@@ -31,9 +31,10 @@ fidélité, dans la même fenêtre.
 | **Explorateur** | Arborescence interactive : création, renommage, suppression de fichiers et dossiers, filtre, rafraîchissement. |
 | **Éditeur** | Monaco Editor (`@monaco-editor/react`) embarqué hors ligne, coloration Dart / TS / JSX / JSON / YAML / XML, onglets multiples, indicateur de modification. |
 | **Aperçu Android** | Émulateur **réel** via le SDK Android (`adb` + `emulator`) : flux vidéo de l'écran, clics et glissements à la souris, rotation, GPS. |
-| **Aperçu iOS** | Rendu web du projet (Flutter `web-server`, Expo web ou maquette HTML) dans un cadre iPhone réaliste : Dynamic Island, barre d'état, indicateur home. |
+| **Aperçu iOS** | Écran d'accueil natif iOS (Konsta UI) ou rendu web du projet (Flutter `web-server`, Expo web, maquette HTML) dans un cadre iPhone réaliste : Dynamic Island, barre d'état, indicateur home. |
 | **Modes d'aperçu** | Android seul, iOS seul, ou les deux côte à côte. Bouton **plein écran** (Échap pour sortir). |
 | **Hot Reload** | `chokidar` surveille le projet : chaque sauvegarde rafraîchit les aperçus et l'arborescence. Bouton Hot Reload manuel. |
+| **Composants iOS** | Konsta UI 5.6 (Tailwind, MIT) : composants Cupertino pixel-perfect dans le simulateur. |
 | **Terminal** | Tiroir rétractable redimensionnable, logs en direct Flutter / Expo / ADB / émulateur, erreurs colorées. |
 | **Statut** | Barre inférieure : branche, erreurs, état de l'émulateur, orientation, type de projet, encodage. |
 
@@ -137,6 +138,11 @@ pas un runtime iOS réel).
 - Flutter : `flutter run -d web-server --web-port <libre> --dart-define=CROSSVIEW_PLATFORM=ios`
 - Expo / React Native : `npx expo start --web --port <libre>`
 - Maquette HTML : serveur statique interne (sert `index.html` et ses ressources)
+
+Sans projet lancé, le cadre affiche un **écran d'accueil iOS natif** construit avec
+[Konsta UI](https://konstaui.com) (MIT, look iOS 26) : navigation, recherche, listes,
+interrupteurs, curseur, feuille modale et barre d'onglets. Le GPS du panneau d'aperçu y est
+aussi reflété en direct.
 
 Le cadre reproduit : Dynamic Island (iPhone 16/15 Pro), encoche, barre d'état iOS
 (heure, réseau, Wi-Fi, batterie), indicateur home, et les dimensions réelles des appareils
